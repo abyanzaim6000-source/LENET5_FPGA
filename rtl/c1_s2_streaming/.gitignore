@@ -1,0 +1,8 @@
+vivado/c1s2_proj/
+sim/*.vcd
+sim/*.vvp
+sim/*.hex
+.Xil/
+*.jou
+*.log
+xsim.dir/

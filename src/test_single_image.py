@@ -16,11 +16,11 @@ MODEL_PATH = "models/lenet5_relu.keras"   # uncomment to test the ReLU variant i
 model = tf.keras.models.load_model(MODEL_PATH)
 
 (_, _), (x_test, y_test) = mnist.load_data()
-x_test_norm = x_test.astype("float32") / 255.0
+x_test_norm = x_test.astype("int8") / 255.0
 x_test_norm = x_test_norm.reshape(-1, 28, 28, 1)
 
 # ---- Pick an image: change this index to test different digits ----
-INDEX = 48  # try any number from 0 to 9999
+INDEX = 600  # try any number from 0 to 9999
 
 image = x_test_norm[INDEX]
 true_label = y_test[INDEX]

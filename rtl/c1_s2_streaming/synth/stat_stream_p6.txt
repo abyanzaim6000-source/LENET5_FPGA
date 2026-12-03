@@ -1,0 +1,32 @@
+
+9. Printing statistics.
+
+=== c1s2_stream ===
+
+   Number of wires:               4117
+   Number of wire bits:          34825
+   Number of public wires:         543
+   Number of public wire bits:   11682
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               9806
+     BUFG                            1
+     CARRY4                        246
+     DSP48E1                       162
+     FDRE                         3687
+     FDSE                           42
+     IBUF                          102
+     INV                            83
+     LUT1                            6
+     LUT2                         1154
+     LUT3                          733
+     LUT4                          368
+     LUT5                         1242
+     LUT6                         1520
+     MUXF7                         233
+     MUXF8                          14
+     OBUF                           61
+     RAM32M                         18
+     SRL16E                        134
+

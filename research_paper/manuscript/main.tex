@@ -1,0 +1,210 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\urlstyle{same}
+\begin{document}
+\title{Hardware--Software Co-Design of a Quantized LeNet-5 Accelerator on KV260 and PYNQ-Z2}
+\author{\IEEEauthorblockN{Abyan Zaim A M, Amal Zahwah, Amulya M. Athul, and Aravind A Pai}
+\IEEEauthorblockA{Department of Electronics and Communication Engineering\\
+Rajagiri School of Engineering \& Technology (Autonomous), Kochi, India}}
+\maketitle
+\begin{abstract}
+We implemented a modified LeNet-5 digit classifier on the AMD Kria KV260 and the PYNQ-Z2. A single high-level-synthesis accelerator combines integer convolution and dense layers, fixed-point requantization, max pooling, and a floating-point softmax. On both boards, all 45 test inputs passed the comparison with the Python integer reference, and 41 matched their ground-truth labels. The same four images were misclassified on both platforms. The host-observed interval from accelerator start to completion averaged 6.529 ms on KV260 and 6.587 ms on PYNQ-Z2. The corresponding validation workflows averaged 1049.671 and 135.281 ms per image, respectively, under different overlay-loading policies. On PYNQ-Z2, the routed quantized design used 16,927 lookup tables, 22,562 flip-flops, 36 block RAM tiles, and 46 DSPs. Relative to the routed floating-point design on that device, block RAM use fell from 119.5 to 36 tiles while DSP use increased from 24 to 46. The two implementations demonstrate functional reuse of the accelerator interface across processing systems. Their timing records also show why an on-board validation loop and an accelerator execution interval need separate interpretation.
+\end{abstract}
+\begin{IEEEkeywords}
+Convolutional neural networks, field-programmable gate arrays, hardware--software co-design, high-level synthesis, integer quantization, LeNet-5.
+\end{IEEEkeywords}
+
+\section{Introduction}
+A classifier running on an FPGA system-on-chip (SoC) crosses several timing boundaries. The processor reads an image, prepares buffers and launches the programmable logic (PL). The accelerator reads parameters from memory, evaluates the network and returns a result. A validation program may also run the reference model and reconfigure the FPGA. For a small network, these host operations can dominate a timing result even when two implementations take nearly the same time between launch and completion. Distinguishing these costs is especially important when porting a design between boards.
+
+We follow the layer-oriented hardware--software methodology of Swati \emph{et al.}~\cite{base} and specialize it for a 28-by-28 digit classifier derived from LeNet-5~\cite{lecun}. The reference design configures reusable layer-type cores at run time. Our implementation fixes the layer dimensions in C++, groups the layers under a single control interface, and exposes weights, biases, and rescaling constants to the host. We use this organization to examine three questions. Does the deployed computation agree with the integer reference across both devices? How much of an image's measured time falls within accelerator execution? How do logic, memory and multiplier demands change when the PYNQ-Z2 design moves from floating point to quantized arithmetic?
+
+The contributions are (i) a documented arithmetic and memory interface for the seven-stage design, including the actual C1 input constraint and floating-point output boundary, (ii) physical validation on a Zynq-7000 device and a Kria K26 system-on-module using the same named test inputs, and (iii) an analysis linking individual predictions, processor timestamps and routed resource reports. This evidence supports a claim of functional reuse for this network and workload. It also identifies which host and implementation differences limit broader performance claims.
+
+\section{Related Work}
+FPGA CNN accelerators trade parallel arithmetic against the cost of delivering operands to the processing elements~\cite{survey,zhang}. Qiu \emph{et al.} studied the mapping of deep networks to embedded FPGAs~\cite{qiu}. Suda \emph{et al.} optimized throughput using OpenCL~\cite{suda}, and Caffeine organized convolutional computation and memory access through a common representation~\cite{caffeine}. An accelerator's reported rate therefore depends on the network, data reuse and whether consecutive images overlap. Our measurements concern individual, sequential launches.
+
+Prior approaches offer different degrees of reuse. Hardieck \emph{et al.} developed reconfigurable convolution kernels~\cite{hardieck}. Swati \emph{et al.} demonstrated a run-time configurable convolution IP~\cite{swatiip} and then extended the approach to pooling and dense layers~\cite{base}. The fpgaConvNet framework generates hardware mappings~\cite{ven}. FINN and FINN-R explore binarized and quantized networks with specialized processing organizations~\cite{finn,finnr}. HLS-based mapping has also been used for low-latency inference in particle physics~\cite{duarte}. These methods motivate distinguishing reuse of source and interfaces from run-time reconfiguration of network topology.
+
+Quantization and sparsity change different aspects of the computation. Integer rescaling can preserve a compact representation between layers~\cite{jacob}. Sparse schedules seek to avoid work on zero operands~\cite{gowda,pan}. Our design performs dense dot products even when image or weight values are zero. Deenadayalan \emph{et al.} studied optimized convolution with 8-bit quantization for VGG-based classification~\cite{opt}, while Alhussain investigated compression and distillation alongside FPGA toolflows~\cite{thesis}. The present study uses post-training calibration of a fixed topology.
+
+Board choice alone does not establish an equivalent benchmark. Maraoui \emph{et al.} used a LeNet-based PYNQ design for traffic signs~\cite{maraoui}; Kalapothas \emph{et al.} examined KV260 application deployment through overlays~\cite{kalap}, and Lata \emph{et al.} used KV260 for medical image classification~\cite{medical}. Recent designs include a spectral-domain KV260 accelerator for optical character recognition~\cite{spectral}, a modified LeNet on a ZCU104 deep learning processing unit (DPU)~\cite{dpu}, and a streaming Zynq-7020 system for ship recognition~\cite{ship}. Section~\ref{sec:compare} compares their measurement scopes with ours.
+
+\section{Network and Numeric Representation}
+\subsection{Topology and training}
+The Keras model takes a single grayscale plane. C1 uses six $5\times5$ filters, unit stride and two pixels of zero padding on each side. C3 has 16 fully connected output channels and uses valid convolution. Both convolution layers apply ReLU and feed nonoverlapping $2\times2$ max pooling. The S4 tensor is flattened in height--width--channel order. C5 and F6 are dense ReLU layers. Table~\ref{tab:layers} gives the logical dimensions and operation counts. For input size $H$, padding $p$, kernel size $k$ and stride $s$, the output height is $\lfloor(H+2p-k)/s\rfloor+1$, with the same rule for width. Thus C1 preserves 28 rows, whereas C3 reduces 14 to 10.
+
+\begin{table}[t]
+\caption{Network dimensions and arithmetic per image. Parameter counts include biases. MAC totals include padded positions and exclude bias addition, pooling and softmax.}
+\label{tab:layers}\centering
+\begin{tabular}{llrr}\toprule
+Stage & Output tensor & Parameters & MACs\\\midrule
+C1 & $28\times28\times6$ & 156 & 117,600\\
+S2 & $14\times14\times6$ & 0 & 0\\
+C3 & $10\times10\times16$ & 2,416 & 240,000\\
+S4 & $5\times5\times16$ & 0 & 0\\
+C5 & 120 & 48,120 & 48,000\\
+F6 & 84 & 10,164 & 10,080\\
+Output & 10 & 850 & 840\\\midrule
+Total & & 61,706 & 416,520\\\bottomrule
+\end{tabular}
+\end{table}
+
+C3 accounts for 240,000 of the 416,520 MACs. C5 holds 48,000 of the 61,470 weights. This distinction matters for hardware design. Increasing C3 operand bandwidth serves the largest arithmetic workload, while reducing C5 weight width addresses the largest parameter store. The training script normalizes grayscale values by 255, uses Adam with sparse categorical cross entropy, and specifies five epochs with batches of 64 and a 10\% validation split of the MNIST training set. The tanh/average-pooling and $3\times3$ models in the project are separate experiments.
+
+\subsection{Calibration and integer arithmetic}
+For the deployment bundle, input pixels $u\in[0,255]$ map to $q_x=\mathrm{rint}(127u/255)$ with input scale $1/127$. The calibration program chooses 512 MNIST training images without replacement using seed 42. At each weighted layer it derives a symmetric tensor weight scale $s_w=\max|w|/127$ for nonzero weights. With incoming activation scale $s_x$, the prepared weights and biases are
+\begin{equation}
+q_w=\mathrm{rint}(w/s_w),\qquad
+q_b=\mathrm{rint}\bigl(b/(s_xs_w)\bigr).
+\end{equation}
+Here $\mathrm{rint}$ denotes nearest-integer rounding with ties to even in the export code. Each output accumulates
+\begin{equation}
+A_j=q_{b,j}+\sum_{i=1}^{K}q_{x,i}q_{w,ij}
+\end{equation}
+in signed 32-bit arithmetic. In a convolution, $i$ enumerates kernel row, kernel column and input channel in the current spatial window. In a dense layer it indexes the input vector. Each pooling output is the maximum of four integer inputs in its channel and inherits their scale.
+
+For the four hidden weighted layers the calibration code chooses $s_y$ from the largest positive calibration accumulator in real units divided by 127. It converts $s_xs_w/s_y$ into an integer multiplier $M$ and right shift $S$ using a Q31 mantissa. The host loads these fixed values for inference. For the archived bundle $S>0$ in all four cases, and the hardware computes
+\begin{equation}
+q_y=\min\!\left(127,\left\lfloor
+\frac{\max(0,A_j)M+2^{S-1}}{2^S}
+\right\rfloor\right).
+\label{eq:requant}
+\end{equation}
+The product uses signed 64-bit arithmetic. ReLU acts before the shift, so the rounding increment applies to a nonnegative value. For example, C1 uses $M=1{,}512{,}493{,}926$ and $S=40$ in the deployment bundle. Constants from single-image HLS fixtures can differ because those fixtures use different activation scales.
+
+The output layer accumulates ten integer logits, rescales them by $s_xs_w$, subtracts their maximum, and computes the exponential and normalization in floating point. The processor reads ten float32 probabilities and selects their argmax. The parameter payload before scalar metadata and interface alignment is $61{,}470+4\times236=62{,}414$ bytes for INT8 weights and INT32 biases. The corresponding float32 payload is 246,824 bytes. Physical block RAM use also depends on banking, storage replication and how array dimensions map to device primitives.
+
+\section{Accelerator Architecture}
+\begin{figure*}[t]
+\centering\includegraphics[width=.95\textwidth]{figures/architecture.pdf}
+\caption{Control and memory paths in the two integrated designs. The upper path launches one network evaluation. The lower arrows identify the direction of memory requests, including reads of image and parameter buffers and writes of the output. GP0 and HP0 refer to PYNQ-Z2; HPM0 and HP0\_FPD refer to KV260.}
+\label{fig:arch}
+\end{figure*}
+
+The integrated HLS top copies the input and per-layer parameters from AXI-visible arrays to on-chip arrays. It calls the seven functions in sequence, retaining intermediate activation tensors in local storage, and copies ten results back to memory. The convolution and dense functions share the arithmetic contract in (2)--(3). The external interface has seven AXI4 master bundles: image, C1 parameters, C3 parameters, C5 parameters, F6 parameters, output-layer parameters, and result. An AXI4-Lite slave carries scalar values, pointer registers, and start/done control for the entire network (Fig.~\ref{fig:arch}). The system uses memory-mapped masters without a separate DMA IP. All seven bundles ultimately share a processor memory port.
+
+\subsection{Window generation and partial sums}
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{figures/c1.pdf}
+\caption{C1 computation for one output channel and spatial position. Eight independently accumulated lane sums are reduced before the integer bias and hidden-layer activation are applied.}
+\label{fig:c1}\end{figure}
+Figure~\ref{fig:c1} follows the operands for one C1 output. The C1 source maintains five padded rows and a local $5\times5$ window. For one output channel and pixel it assigns the 25 products to eight partial-sum lanes over four groups. An index guard masks unused positions in the final group. The lane loop is unrolled; the group loop requests initiation interval one. Reduction of the partial sums, bias addition and (3) produce the output activation. This is a parallel dot product with local partial sums. The source does not establish nearest-neighbor operand movement through a chain of processing elements. The pragma target applies to an inner loop. The combined HLS log reports unmet loop constraints, so the source directive alone cannot determine the achieved pixel rate.
+
+The line-buffer initialization imposes an input condition. At output row zero, C1 loads source row $0+5-1-2=2$ into a previously cleared buffer. The first two source rows consequently have no contribution. The deployment preprocessor sets those rows to zero in both the Python reference and accelerator input. This makes the implemented boundary consistent on the validation workload. Applications placing useful strokes in these rows would need a change to the loader or equivalent preprocessing.
+
+C3 evaluates 150 products per output using six partial-sum lanes and lookup tables for the kernel and channel indices. The C5 and F6 implementations use four lanes, reducing their sums before requantization. The pooling kernels bank their source arrays along both spatial dimensions to support reads within a window. In the combined top, the HLS functions share feature maps through local arrays and execute sequentially. There is no interlayer dataflow pipeline or evidence of overlapping consecutive images in the batch.
+
+\subsection{Functional and implementation checks}
+A recorded C simulation of a single MNIST seven reports zero integer mismatches at C1, S2, C3, S4, C5 and F6 across 4,704, 1,176, 1,600, 400, 120 and 84 elements, respectively. The maximum absolute difference over the final probabilities is $1.19209\times10^{-7}$. These observations test the software model of the HLS design for that fixture. The physical runs described below read back final outputs.
+
+The PYNQ-Z2-targeted HLS build estimates 344,432 cycles for the combined quantized IP at a 10-ns target, or 3.444 ms. The historical floating-point top estimate is 496,750 cycles, or 4.968 ms at the same nominal frequency. The estimates describe HLS schedules under tool assumptions. Actual shared-DDR service and host polling contribute to the observed board interval. Their individual costs cannot be obtained by subtracting the HLS estimate from the notebook mean.
+
+\section{Hardware--Software Integration}
+\subsection{KV260}
+The Kria K26 module combines an XCK26-SFVC784 Zynq UltraScale+ MPSoC, a quad-core Arm Cortex-A53 application processor, a dual-core Cortex-R5F real-time subsystem, and 4 GB DDR4~\cite{k26}. The Vivado design connects the PS HPM0\_FPD control master through an AXI interconnect to the HLS slave. A seven-input SmartConnect combines memory requests at the HP0\_FPD slave. The design image identifies the exported core as \textnormal{lenet5\_top\_int8\_kv260}. It also identifies \textnormal{pl\_clk0} and a reset block labeled 99M. That instance name does not establish an exact clock period. The batch notebook requires the KV260 wrapper bitstream, its matching hardware handoff (HWH), and a calibrated parameter archive. The distributed timing driver parses the HWH register map and calls the overlay download routine within each inference.
+
+\subsection{PYNQ-Z2}
+PYNQ-Z2 uses an XC7Z020-1CLG400 Zynq-7000 SoC with a dual-core Cortex-A9 and 512 MB DDR3~\cite{z2}. The control master is GP0. The seven data masters feed an AXI Interconnect connected to HP0. The archived block design maps a 64-KiB control window at address 0x40000000 and the data masters to the 512-MiB low DDR region. The routed report specifies a 10.000-ns clock constraint. The executed notebook requires the INT8 wrapper bitstream and same-basename HWH, loads the overlay once, and checks a known seven before timing the batch. It passes the resulting session into all timed calls. This difference is visible in the notebook code independently of the runtime distribution.
+
+Both diagrams expose the same named master bundles, one control slave and a common accelerator instance name. The two archived parameter bundles have identical SHA-256 digests. The prescribed software contract, model shapes and observed outputs therefore support reuse at the functional and interface levels. The processor subsystem, interconnect IP, reset wiring and overlay files are platform-specific. Neither notebook saves hashes of the programmed bitstream or the HWH. The available files do not establish identical generated RTL, hardware clock rates, or physical placement across devices.
+
+\section{Experimental Results and Discussion}
+\subsection{Inputs, reference and timing boundaries}
+The saved kernel metadata identifies Python 3.10.12 on KV260 and 3.10.4 on PYNQ-Z2. Each executed notebook processes five images per label for digits 1 through 9. The 45 named inputs comprise 27 MNIST test images, nine bold sans-serif digits and nine italic serif digits. The classifier has ten outputs, although the board batch contains no labeled zero. Each image is processed once per board in the same sorted order. The external-image path converts to grayscale, infers polarity from the border, thresholds by Otsu's method, crops the ink, fits its longer dimension to 20 pixels, and centers it on a $28\times28$ canvas. The calibrated integer reference runs on the same prepared image.
+
+The notebooks count correct labels against the enclosing folder and count agreement from the driver PASS status. The archived drivers compare the predicted class and the finite ten-element probability vector against the reference with absolute tolerance $10^{-5}$ and zero relative tolerance. The PYNQ-Z2 batch uses a later session-capable driver API than the repository copy. Its recorded PASS count is available, while its precise deployed driver revision and per-image maximum residuals are unavailable. The printed grid confidence is rounded to one decimal percent.
+
+The PS workflow timer starts before image preparation and stops after inference returns. It includes the Python reference, buffer and register setup, hardware invocation and result readback, plus any per-call overlay operations. It ends before visualization or writing the batch CSV. The narrower PL observation uses a processor monotonic timestamp immediately before the start register write and another when completion is observed. This includes memory-mapped register access and polling. The archived KV260 driver sleeps for 1 ms between unsuccessful polls. The notebooks supply neither internal PL cycle-counter readings nor a sustained streaming benchmark.
+
+\begin{table}[t]
+\caption{Physical board validation. Means are per image for 45 sequential calls. Reciprocal rates use unrounded mean intervals and describe their respective boundaries.}
+\label{tab:batch}\centering\begin{tabular}{lrr}\toprule
+Quantity & KV260 & PYNQ-Z2\\\midrule
+Correct / tested & 41/45 & 41/45\\
+FPGA/reference passes & 45/45 & 45/45\\
+Runtime errors & 0 & 0\\
+Python reference (ms) & 5.529 & 14.230\\
+Observed PL (ms) & 6.529 & 6.587\\
+PL minimum--maximum (ms) & 6.499--6.594 & 5.779--6.974\\
+Validation workflow (ms) & 1049.671 & 135.281\\
+Workflow equivalent (images/s) & 0.95 & 7.39\\
+PL equivalent (images/s) & 153.2 & 151.8\\
+Reference mean / PL mean & 0.85 & 2.16\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Classification and numerical agreement}
+Both boards classified 41 of 45 images correctly (91.11\%) and passed all 45 reference comparisons (Table~\ref{tab:batch}). The same predictions and one-decimal confidence values appear in the two sets of grids. In particular, three images of nine account for three of the four errors. The bold nine was classified as eight (67.4\%), the italic nine as four (58.4\%), and MNIST test index 9 as eight (86.1\%). MNIST index 26, a seven, was classified as two (81.7\%). Each platform therefore classified 25/27 handwritten examples and 16/18 font examples correctly. The shared errors demonstrate why reference agreement and ground-truth accuracy answer different questions. Figures~\ref{fig:kv} and~\ref{fig:z2} reproduce the original saved output for the most difficult group.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=.91\textwidth]{figures/KV260-group-9.png}
+\caption{KV260 hardware validation, ground-truth digit 9. Original embedded PNG from the batch notebook (cell index 2, ninth group). Columns show the two font samples and MNIST indices 7, 9 and 12. Red captions are misclassifications. The overlapping group title is present in the saved image.}
+\label{fig:kv}\end{figure*}
+\begin{figure*}[t]\centering
+\includegraphics[width=.91\textwidth]{figures/PYNQ-Z2-group-9.png}
+\caption{PYNQ-Z2 hardware validation of the same five nines. Original embedded PNG from cell index 2, ninth group. The board reproduces all five predicted labels, including the three errors. The different timing captions are the processor observations for this run.}
+\label{fig:z2}\end{figure*}
+
+A separate Python calibration record reports 9,844 correct predictions on the complete 10,000-image MNIST test split (98.44\%) using the raw grayscale path and blank-row constraint. An earlier 500-image ReLU quantization simulation reports 98.0\% float32, 97.2\% fixed-point, 98.2\% INT8 and 98.0\% INT4. Its INT8 evaluation simulates quantization in a different software path. Neither of these experiments measures full-test-set FPGA accuracy. In particular, the 45-image board batch deliberately mixes font and handwritten inputs and uses external-image preprocessing. Treating its 91.11\% as a change in MNIST accuracy would confound the workload and input path.
+
+\subsection{Execution time and host overhead}
+Figure~\ref{fig:times} shows all 90 observations. On KV260, the mean observed PL interval was 6.529 ms, exceeding the 5.529-ms mean Python reference interval on its Cortex-A53 host. On PYNQ-Z2, the observed PL mean was 6.587 ms and the Cortex-A9 Python mean was 14.230 ms. The ratio of reference mean to PL mean is consequently below one on KV260 and 2.16 on PYNQ-Z2. This ratio compares two instrumented intervals within a board. A deployed hardware-only application and a software-only application were not separately timed end to end.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=.98\textwidth]{figures/timing.pdf}
+\caption{Per-image measurements transcribed from the two timing cells. Each point is one image; horizontal lines mark arithmetic means. Horizontal jitter follows processing order. The three panels have independent vertical scales. The workflow panel includes per-image overlay download on KV260 and session reuse on PYNQ-Z2.}
+\label{fig:times}\end{figure*}
+
+The PL means differ by 0.058 ms. KV260 observations lie within a 0.095-ms range, while PYNQ-Z2 observations cluster near 5.8 and 6.9 ms. The latter distribution gives a median of 6.898 ms, above its 6.587-ms mean. Host polling can quantize observed completion times. Without cycle instrumentation or a synchronized output trace, this pattern does not identify a difference in the arithmetic schedule. The reciprocal rate $1000/\bar{t}_{\rm PL}$ is 153.2 or 151.8 images/s on the respective boards. It excludes host preparation and inter-image gaps.
+
+On KV260 the notebook records 293.802 ms total in the start-to-done interval and 47,235.195 ms summed across individual workflows. On PYNQ-Z2 the one-time overlay load took 6,087.6 ms before the untimed smoke check. The subsequent validation workflows averaged 135.281 ms. On KV260 that mean was 1,049.671 ms. The procedure places reconfiguration on opposite sides of the per-image timer, and both procedures intentionally compute the reference. The difference between the means consequently cannot identify a board-level end-to-end speedup. A deployment benchmark would need a common resident-overlay policy, a hardware-only invocation path, repeated runs, and a separate cold-start measurement.
+
+\subsection{Resources, timing and power}
+\begin{table*}[t]\centering
+\caption{Post-implementation resources. Counts refer to the integrated design. Device capacity is stated independently. KV260 usage is rounded as displayed in Vivado; its exact used counts are unavailable. A BRAM tile represents a 36-Kb equivalent.}
+\label{tab:resources}
+\begin{tabular}{lrrrrr}\toprule
+& \multicolumn{2}{c}{KV260} & \multicolumn{3}{c}{PYNQ-Z2}\\
+Resource & Available & INT8 use (\%) & Available & INT8 used (\%) & Float32 used (\%)\\\midrule
+LUT & 117,120 & 19 & 53,200 & 16,927 (31.82) & 29,420 (55.30)\\
+Flip-flop & 234,240 & 11 & 106,400 & 22,562 (21.20) & 41,107 (38.63)\\
+BRAM tile & 144 & 18 & 140 & 36 (25.71) & 119.5 (85.36)\\
+DSP & 1,248 & 5 & 220 & 46 (20.91) & 24 (10.91)\\\bottomrule
+\end{tabular}\end{table*}
+Table~\ref{tab:resources} and Fig.~\ref{fig:resources} use each device's own denominator. On PYNQ-Z2, quantization reduces the routed LUT count by 42.5\%, register count by 45.1\% and block RAM by 69.9\% relative to the float32 design. The additional 22 DSPs represent a 91.7\% increase. This observation qualifies claims that reduced precision saves every resource. The utilization report aggregates the whole implementation and cannot attribute all additional DSPs to one operator. The lower percentages on KV260 quantify remaining capacity on that device. Evaluating scalability would require changing the network size or available parallelism and measuring the resulting design.
+
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{figures/utilization.pdf}
+\caption{INT8 utilization normalized to each target's available resources. The source precision differs between boards as detailed in Table~\ref{tab:resources}.}
+\label{fig:resources}\end{figure}
+
+The PYNQ-Z2 routed timing report meets the 100-MHz constraint with worst setup slack of $+0.121$ ns, worst hold slack of $+0.015$ ns and zero failing setup, hold or pulse-width endpoints. KV260 reports worst setup slack of $+1.310$ ns, zero total negative setup slack and zero failing setup endpoints. Hold and pulse-width details and the constrained period were absent from the supplied KV260 summary. Neither setup slack alone nor an HLS frequency estimate measures the operational board clock.
+
+Vivado estimates total on-chip power at 2.977 W for KV260 and 1.682 W for PYNQ-Z2 with medium confidence for both. KV260 accounts for 2.675 W dynamic and 0.302 W static, including 2.417 W PS dynamic. PYNQ-Z2 accounts for 1.537 W dynamic and 0.145 W static, including 1.256 W PS dynamic. The processor is the largest dynamic category in both reports. These netlist estimates include the processing subsystem. Board-rail measurements, idle-subtracted accelerator power and energy per classified image would require separate instrumentation.
+
+\subsection{Comparison with prior work}\label{sec:compare}
+\begin{table*}[t]\centering
+\caption{Interpretation of published performance. Each value retains its original workload and timing boundary. The base paper's power covers logic blocks. The two project intervals include host detection of completion.}
+\label{tab:lit}
+\begin{tabular}{p{.17\textwidth}p{.24\textwidth}p{.19\textwidth}p{.29\textwidth}}\toprule
+Study / target & Task and compute organization & Reported interval or result & Constraint on comparison\\\midrule
+Swati et al.~\cite{base}, ZedBoard & LeNet, $32\times32$, C1 width 8, reusable 16-bit cores; packed stream and DMA & 0.76 ms, 2.9 GOP/s, 100 MHz & Different network, precision and control. Table II reports 0.22 W for logic.\\
+Khodadadi et al.~\cite{spectral}, KV260 & Spectral VGG7, configurable spectral engine, 94-character OCR & 94.88\% OCR accuracy & Different label space and frequency-domain computation.\\
+Thomas et al.~\cite{dpu}, ZCU104 & Quantized modified LeNet, Vitis AI DPU, license-plate characters & 0.227 ms/character; CPU 18.89 ms & Different processor, engine and task. Timing boundary differs from a Python validation call.\\
+Haijoub et al.~\cite{ship}, Zynq-7020 & VGG16, SeaShips; AXI-Stream and DMA & Approx. 3.48 s/frame, DDR-to-DDR & Combines timing and workload modeling; substantially larger input and network.\\
+This work, KV260 & $28\times28$, C1 width 6, INT8 MAC operands; float softmax & 6.529 ms observed PL & Host polling; exact PL frequency unverified.\\
+This work, PYNQ-Z2 & Same logical network and memory interface & 6.587 ms observed PL & Host polling; routed at 100 MHz.\\\bottomrule
+\end{tabular}\end{table*}
+
+Table~\ref{tab:lit} separates the methodological baseline from studies that share a device or a network family. Swati \emph{et al.} pack four 16-bit elements on a 64-bit stream and configure layer-type IPs from software. Their Table II lists 41,496 LUTs, 38,304 FFs, 117 DSPs and 51 BRAMs for LeNet on a Zynq Z-7020. Their design also reports layerwise root-mean-square error and logic-block power. Our whole-design power estimates include the PS, and our error check applies to final calibrated outputs. Equal nominal frequency on the two Zynq-7020 designs cannot remove these differences. A common operation definition and matched timing boundaries would be needed for a throughput or energy-efficiency ranking.
+
+\section{Conclusion}
+The seven-stage accelerator ran on KV260 and PYNQ-Z2, returning the same digit decisions across 45 paired cases and matching the respective Python reference on every case. Three errors on nines and one on a seven persisted across the port. PYNQ-Z2 implementation reports show that quantization substantially reduces LUT, FF and BRAM use, with a higher DSP count. The mean host-observed accelerator intervals differ by 0.058 ms, but the validation workflows expose very different setup costs. A matched experiment with resident weights, a PL cycle counter and repeated warm executions could isolate computation, memory service and host overhead. Full ten-class testing on both boards, synchronized rail-power measurements and full KV260 routed reports would extend the present evidence to broader accuracy and energy questions.
+
+\section*{Acknowledgment}
+The project was carried out under the guidance of Dr. Simi Zerine Sleeba at Rajagiri School of Engineering \& Technology. OpenAI ChatGPT (Codex) assisted in drafting the manuscript and in preparing the evidence extraction, comparison tables, plots and architecture diagram. The experimental notebook images originate from the recorded board runs.
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

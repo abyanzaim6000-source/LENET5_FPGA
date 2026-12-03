@@ -1,0 +1,31 @@
+platform,notebook,cell_index,execution,output_index,type,mime,locator
+KV260,lenet5_kv260_batch_time.ipynb,0,,,markdown,,see original notebook
+KV260,lenet5_kv260_batch_time.ipynb,1,1,0,stream,,see original notebook
+KV260,lenet5_kv260_batch_time.ipynb,2,2,0,display_data,application/javascript,see original notebook
+KV260,lenet5_kv260_batch_time.ipynb,2,2,1,display_data,application/javascript,see original notebook
+KV260,lenet5_kv260_batch_time.ipynb,2,2,2,display_data,image/png;text/plain,evidence/grids/KV260-group-1.png
+KV260,lenet5_kv260_batch_time.ipynb,2,2,3,display_data,image/png;text/plain,evidence/grids/KV260-group-2.png
+KV260,lenet5_kv260_batch_time.ipynb,2,2,4,display_data,image/png;text/plain,evidence/grids/KV260-group-3.png
+KV260,lenet5_kv260_batch_time.ipynb,2,2,5,display_data,image/png;text/plain,evidence/grids/KV260-group-4.png
+KV260,lenet5_kv260_batch_time.ipynb,2,2,6,display_data,image/png;text/plain,evidence/grids/KV260-group-5.png
+KV260,lenet5_kv260_batch_time.ipynb,2,2,7,display_data,image/png;text/plain,evidence/grids/KV260-group-6.png
+KV260,lenet5_kv260_batch_time.ipynb,2,2,8,display_data,image/png;text/plain,evidence/grids/KV260-group-7.png
+KV260,lenet5_kv260_batch_time.ipynb,2,2,9,display_data,image/png;text/plain,evidence/grids/KV260-group-8.png
+KV260,lenet5_kv260_batch_time.ipynb,2,2,10,display_data,image/png;text/plain,evidence/grids/KV260-group-9.png
+KV260,lenet5_kv260_batch_time.ipynb,2,2,11,stream,,see original notebook
+KV260,lenet5_kv260_batch_time.ipynb,3,3,0,stream,,see original notebook
+PYNQ-Z2,lenet5_pynq_z2_batch.ipynb,0,,,markdown,,see original notebook
+PYNQ-Z2,lenet5_pynq_z2_batch.ipynb,1,1,0,display_data,application/javascript,see original notebook
+PYNQ-Z2,lenet5_pynq_z2_batch.ipynb,1,1,1,display_data,application/javascript,see original notebook
+PYNQ-Z2,lenet5_pynq_z2_batch.ipynb,1,1,2,stream,,see original notebook
+PYNQ-Z2,lenet5_pynq_z2_batch.ipynb,2,2,0,display_data,image/png;text/plain,evidence/grids/PYNQ-Z2-group-1.png
+PYNQ-Z2,lenet5_pynq_z2_batch.ipynb,2,2,1,display_data,image/png;text/plain,evidence/grids/PYNQ-Z2-group-2.png
+PYNQ-Z2,lenet5_pynq_z2_batch.ipynb,2,2,2,display_data,image/png;text/plain,evidence/grids/PYNQ-Z2-group-3.png
+PYNQ-Z2,lenet5_pynq_z2_batch.ipynb,2,2,3,display_data,image/png;text/plain,evidence/grids/PYNQ-Z2-group-4.png
+PYNQ-Z2,lenet5_pynq_z2_batch.ipynb,2,2,4,display_data,image/png;text/plain,evidence/grids/PYNQ-Z2-group-5.png
+PYNQ-Z2,lenet5_pynq_z2_batch.ipynb,2,2,5,display_data,image/png;text/plain,evidence/grids/PYNQ-Z2-group-6.png
+PYNQ-Z2,lenet5_pynq_z2_batch.ipynb,2,2,6,display_data,image/png;text/plain,evidence/grids/PYNQ-Z2-group-7.png
+PYNQ-Z2,lenet5_pynq_z2_batch.ipynb,2,2,7,display_data,image/png;text/plain,evidence/grids/PYNQ-Z2-group-8.png
+PYNQ-Z2,lenet5_pynq_z2_batch.ipynb,2,2,8,display_data,image/png;text/plain,evidence/grids/PYNQ-Z2-group-9.png
+PYNQ-Z2,lenet5_pynq_z2_batch.ipynb,2,2,9,stream,,see original notebook
+PYNQ-Z2,lenet5_pynq_z2_batch.ipynb,3,3,0,stream,,see original notebook

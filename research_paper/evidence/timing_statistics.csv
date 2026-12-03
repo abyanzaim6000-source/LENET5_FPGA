@@ -1,0 +1,7 @@
+platform,measure,n,mean,median,min,max,sample_sd,sum_ms,method
+KV260,workflow_ms,45,1049.670911111111,1157.825,690.334,2491.746,321.2364790283591,47235.191,computed from published three-decimal per-image intervals (cell 3)
+KV260,observed_pl_ms,45,6.5290222222222205,6.527,6.499,6.594,0.012311282498898252,293.8059999999999,computed from published three-decimal per-image intervals (cell 3)
+KV260,ps_reference_ms,45,5.528888888888889,5.529,5.315,5.667,0.060983314492282566,248.8,computed from published three-decimal per-image intervals (cell 3)
+PYNQ-Z2,workflow_ms,45,135.28055555555557,134.695,131.369,145.258,2.7595026606878714,6087.625000000001,computed from published three-decimal per-image intervals (cell 3)
+PYNQ-Z2,observed_pl_ms,45,6.586999999999999,6.898,5.779,6.974,0.5048050929004003,296.41499999999996,computed from published three-decimal per-image intervals (cell 3)
+PYNQ-Z2,ps_reference_ms,45,14.229822222222221,14.251,13.921,14.606,0.17816084266354903,640.342,computed from published three-decimal per-image intervals (cell 3)

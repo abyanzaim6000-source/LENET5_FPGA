@@ -1,0 +1,231 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Running command `read_verilog -lib -specify +/xilinx/cells_sim.v; read_verilog synth/timing/baseline_net.v; hierarchy -top c1s2_baseline; sta' --
+
+1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/xilinx/cells_sim.v
+Parsing Verilog input from `/usr/bin/../share/yosys/xilinx/cells_sim.v' to AST representation.
+Generating RTLIL representation for module `\VCC'.
+Generating RTLIL representation for module `\GND'.
+Generating RTLIL representation for module `\IBUF'.
+Generating RTLIL representation for module `\IBUFG'.
+Generating RTLIL representation for module `\OBUF'.
+Generating RTLIL representation for module `\IOBUF'.
+Generating RTLIL representation for module `\OBUFT'.
+Generating RTLIL representation for module `\BUFG'.
+Generating RTLIL representation for module `\BUFGCTRL'.
+Generating RTLIL representation for module `\BUFHCE'.
+Generating RTLIL representation for module `\INV'.
+Generating RTLIL representation for module `\LUT1'.
+Generating RTLIL representation for module `\LUT2'.
+Generating RTLIL representation for module `\LUT3'.
+Generating RTLIL representation for module `\LUT4'.
+Generating RTLIL representation for module `\LUT5'.
+Generating RTLIL representation for module `\LUT6'.
+Generating RTLIL representation for module `\LUT6_2'.
+Generating RTLIL representation for module `\$__ABC9_LUT7'.
+Generating RTLIL representation for module `\$__ABC9_LUT8'.
+Generating RTLIL representation for module `\MUXCY'.
+Generating RTLIL representation for module `\MUXF5'.
+Generating RTLIL representation for module `\MUXF6'.
+Generating RTLIL representation for module `\MUXF7'.
+Generating RTLIL representation for module `\MUXF8'.
+Generating RTLIL representation for module `\MUXF9'.
+Generating RTLIL representation for module `\XORCY'.
+Generating RTLIL representation for module `\CARRY4'.
+Generating RTLIL representation for module `\CARRY8'.
+Generating RTLIL representation for module `\ORCY'.
+Generating RTLIL representation for module `\MULT_AND'.
+Generating RTLIL representation for module `\FDRE'.
+Generating RTLIL representation for module `\FDRE_1'.
+Generating RTLIL representation for module `\FDSE'.
+Generating RTLIL representation for module `\FDSE_1'.
+Generating RTLIL representation for module `\FDRSE'.
+Generating RTLIL representation for module `\FDRSE_1'.
+Generating RTLIL representation for module `\FDCE'.
+Generating RTLIL representation for module `\FDCE_1'.
+Generating RTLIL representation for module `\FDPE'.
+Generating RTLIL representation for module `\FDPE_1'.
+Generating RTLIL representation for module `\FDCPE'.
+Generating RTLIL representation for module `\FDCPE_1'.
+Generating RTLIL representation for module `\LDCE'.
+Generating RTLIL representation for module `\LDPE'.
+Generating RTLIL representation for module `\LDCPE'.
+Generating RTLIL representation for module `\AND2B1L'.
+Generating RTLIL representation for module `\OR2L'.
+Generating RTLIL representation for module `\RAM16X1S'.
+Generating RTLIL representation for module `\RAM16X1S_1'.
+Generating RTLIL representation for module `\RAM32X1S'.
+Generating RTLIL representation for module `\RAM32X1S_1'.
+Generating RTLIL representation for module `\RAM64X1S'.
+Generating RTLIL representation for module `\RAM64X1S_1'.
+Generating RTLIL representation for module `\RAM128X1S'.
+Generating RTLIL representation for module `\RAM128X1S_1'.
+Generating RTLIL representation for module `\RAM256X1S'.
+Generating RTLIL representation for module `\RAM512X1S'.
+Generating RTLIL representation for module `\RAM16X2S'.
+Generating RTLIL representation for module `\RAM32X2S'.
+Generating RTLIL representation for module `\RAM64X2S'.
+Generating RTLIL representation for module `\RAM16X4S'.
+Generating RTLIL representation for module `\RAM32X4S'.
+Generating RTLIL representation for module `\RAM16X8S'.
+Generating RTLIL representation for module `\RAM32X8S'.
+Generating RTLIL representation for module `\RAM16X1D'.
+Generating RTLIL representation for module `\RAM16X1D_1'.
+Generating RTLIL representation for module `\RAM32X1D'.
+Generating RTLIL representation for module `\RAM32X1D_1'.
+Generating RTLIL representation for module `\RAM64X1D'.
+Generating RTLIL representation for module `\RAM64X1D_1'.
+Generating RTLIL representation for module `\RAM128X1D'.
+Generating RTLIL representation for module `\RAM256X1D'.
+Generating RTLIL representation for module `\RAM32M'.
+Generating RTLIL representation for module `\RAM32M16'.
+Generating RTLIL representation for module `\RAM64M'.
+Generating RTLIL representation for module `\RAM64M8'.
+Generating RTLIL representation for module `\RAM32X16DR8'.
+Generating RTLIL representation for module `\RAM64X8SW'.
+Generating RTLIL representation for module `\ROM16X1'.
+Generating RTLIL representation for module `\ROM32X1'.
+Generating RTLIL representation for module `\ROM64X1'.
+Generating RTLIL representation for module `\ROM128X1'.
+Generating RTLIL representation for module `\ROM256X1'.
+Generating RTLIL representation for module `\SRL16'.
+Generating RTLIL representation for module `\SRL16E'.
+Generating RTLIL representation for module `\SRLC16'.
+Generating RTLIL representation for module `\SRLC16E'.
+Generating RTLIL representation for module `\SRLC32E'.
+Generating RTLIL representation for module `\CFGLUT5'.
+Generating RTLIL representation for module `\MULT18X18'.
+Generating RTLIL representation for module `\MULT18X18S'.
+Generating RTLIL representation for module `\MULT18X18SIO'.
+Generating RTLIL representation for module `\DSP48A'.
+Generating RTLIL representation for module `\DSP48A1'.
+Generating RTLIL representation for module `\DSP48'.
+Generating RTLIL representation for module `\DSP48E1'.
+Generating RTLIL representation for module `\RAMB18E1'.
+Generating RTLIL representation for module `\RAMB36E1'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: synth/timing/baseline_net.v
+Parsing Verilog input from `synth/timing/baseline_net.v' to AST representation.
+Generating RTLIL representation for module `\c1s2_baseline'.
+Successfully finished Verilog frontend.
+
+3. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1. Analyzing design hierarchy..
+Top module:  \c1s2_baseline
+
+3.2. Analyzing design hierarchy..
+Top module:  \c1s2_baseline
+Removed 0 unused modules.
+
+4. Executing STA pass (static timing analysis).
+Latest arrival time in 'c1s2_baseline' is 8188:
+    8188 c1_b3.0.0 (RAMB18E1.DIADI)
+           \q8 [5]
+    7451 _04966_ (LUT6.I2->O)
+           \_01661_ [8]
+    6979 _12845_ (CARRY4.CI->CO)
+           \_01661_ [7]
+    6708 _12844_ (CARRY4.CI->CO)
+           \_01661_ [3]
+    6594 _12843_ (CARRY4.S->CO)
+           \_01663_ [0]
+    6086 _10234_ (LUT3.I0->O)
+           \_02057_ [1]
+    5679 _04884_ (LUT6.I1->O)
+           \_02056_ [1]
+    5048 _04895_ (LUT6.I0->O)
+           \_02054_ [0]
+    4406 _04899_ (LUT6.I1->O)
+           \_01283_ [45]
+    3775 _10543_ (CARRY4.CI->O)
+           \_01281_ [43]
+    3441 _10542_ (CARRY4.CI->CO)
+           \_01281_ [39]
+    3327 _10553_ (CARRY4.CI->CO)
+           \_01281_ [35]
+    3213 _10552_ (CARRY4.CI->CO)
+           \_01281_ [31]
+    3099 _10551_ (CARRY4.CI->CO)
+           \_01281_ [27]
+    2985 _10550_ (CARRY4.CI->CO)
+           \_01281_ [23]
+    2871 _10549_ (CARRY4.CI->CO)
+           \_01281_ [19]
+    2757 _10548_ (CARRY4.CI->CO)
+           \_01281_ [15]
+    2643 _10547_ (CARRY4.CI->CO)
+           \_01281_ [11]
+    2529 _10546_ (CARRY4.CI->CO)
+           \_01281_ [7]
+    2415 _10545_ (CARRY4.CI->CO)
+           \_01281_ [3]
+    2301 _10541_ (CARRY4.S->CO)
+           \_01282_ [0]
+    1793 _09852_ (LUT3.I0->O)
+           \_03262_ [0]
+    1386 _09853_ (LUT4.I3->O)
+           \_03260_ [3]
+    1259 _09854_ (LUT2.I1->O)
+           \_03259_ [1]
+    1132 _09855_ (LUT2.I0->O)
+           \_01324_ [6]
+     894 _10580_ (CARRY4.CI->O)
+           \_01322_ [3]
+     655 _10579_ (CARRY4.S->CO)
+           \_01323_ [1]
+     127 _10241_ (INV.I->O)
+           \_00673_ [5]
+       0 _12947_ (IBUF.I->O)
+       0   \q_shift [1] (<primary input>)
+
+Arrival histogram:
+ legend: * represents 18 endpoint(s)
+         + represents [1,18) endpoint(s)
+(  8206,   7799] |+
+(  7799,   7392] | 
+(  7392,   6985] | 
+(  6985,   6578] | 
+(  6578,   6171] |********+
+(  6171,   5764] |+
+(  5764,   5357] |+
+(  5357,   4950] |+
+(  4950,   4543] |+
+(  4543,   4136] |+
+(  4136,   3729] |*+
+(  3729,   3322] |*+
+(  3322,   2915] |*+
+(  2915,   2508] |**+
+(  2508,   2101] |******+
+(  2101,   1694] |*****************+
+(  1694,   1287] |***+
+(  1287,    880] |****+
+(   880,    473] |*+
+(   473,     66] |************************************************************ 
+
+End of script. Logfile hash: d84010b331, CPU: user 3.02s system 0.13s, MEM: 266.71 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 70% 4x read_verilog (2 sec), 27% 1x sta (0 sec), ...

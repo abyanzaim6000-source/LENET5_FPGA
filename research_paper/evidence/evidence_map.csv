@@ -1,0 +1,112 @@
+platform_or_variant,metric,value,units,evidence_type,source,cell_or_report_section,measurement_boundary_or_calculation
+KV260,correct labels,41/45,images,recorded physical run,evidence/notebooks/lenet5_kv260_batch_time.ipynb,cell 2 final stream,"external-image batch, INT8 / float softmax"
+KV260,FPGA/Python PASS,45/45,images,recorded physical run,evidence/notebooks/lenet5_kv260_batch_time.ipynb,cell 2 final stream,"external-image batch, INT8 / float softmax"
+KV260,runtime errors,0,images,recorded physical run,evidence/notebooks/lenet5_kv260_batch_time.ipynb,cell 2 final stream,"external-image batch, INT8 / float softmax"
+KV260,accuracy,91.11%,fraction or percent,derived from hardware decisions,evidence/notebooks/lenet5_kv260_batch_time.ipynb,cell 2 groups 1–9; evidence/per_image.csv,"folder labels, 27 MNIST and 18 typeset, no ground-truth zero"
+KV260,handwritten correctly labeled,25/27,fraction or percent,derived from hardware decisions,evidence/notebooks/lenet5_kv260_batch_time.ipynb,cell 2 groups 1–9; evidence/per_image.csv,"folder labels, 27 MNIST and 18 typeset, no ground-truth zero"
+KV260,typeset correctly labeled,16/18,fraction or percent,derived from hardware decisions,evidence/notebooks/lenet5_kv260_batch_time.ipynb,cell 2 groups 1–9; evidence/per_image.csv,"folder labels, 27 MNIST and 18 typeset, no ground-truth zero"
+KV260,workflow sum,47235.195284,ms,derived from saved timestamps,evidence/notebooks/lenet5_kv260_batch_time.ipynb,"cell 3, 45 rows",sum((ps_stop_ns − ps_start_ns) / 1e6)
+KV260,workflow mean,1049.671006,ms/image,"recorded, checked from timestamps",evidence/notebooks/lenet5_kv260_batch_time.ipynb,cell 3 aggregate and image rows,arithmetic mean
+KV260,workflow equivalent rate,0.9527,images/s,derived,evidence/notebooks/lenet5_kv260_batch_time.ipynb,cell 3,1000 / mean duration in milliseconds
+KV260,host-observed PL sum,293.802270,ms,derived from saved timestamps,evidence/notebooks/lenet5_kv260_batch_time.ipynb,"cell 3, 45 rows",sum((pl_stop_ns − pl_start_ns) / 1e6)
+KV260,host-observed PL mean,6.528939,ms/image,"recorded, checked from timestamps",evidence/notebooks/lenet5_kv260_batch_time.ipynb,cell 3 aggregate and image rows,arithmetic mean
+KV260,host-observed PL equivalent rate,153.1642,images/s,derived,evidence/notebooks/lenet5_kv260_batch_time.ipynb,cell 3,1000 / mean duration in milliseconds
+KV260,"PL mean, median, range, SD",see timing_statistics.csv,ms,derived from displayed ms,evidence/notebooks/lenet5_kv260_batch_time.ipynb,"cell 3, all image rows","mean, median, min, max, sample standard deviation of the 45 printed rows"
+KV260,"workflow mean, median, range, SD",see timing_statistics.csv,ms,derived from displayed ms,evidence/notebooks/lenet5_kv260_batch_time.ipynb,"cell 3, all image rows","mean, median, min, max, sample standard deviation of the 45 printed rows"
+KV260,"PS reference mean, median, range, SD",see timing_statistics.csv,ms,derived from displayed ms,evidence/notebooks/lenet5_kv260_batch_time.ipynb,"cell 3, all image rows","mean, median, min, max, sample standard deviation of the 45 printed rows"
+KV260,reference mean divided by observed PL mean,0.847,ratio,derived,evidence/notebooks/lenet5_kv260_batch_time.ipynb,"cell 3, 45 rows","ratio of arithmetic means, not mean of individual ratios"
+KV260,misclassifications,"7→2 (index 26); 9→8 (Arial), 9→4 (Georgia), 9→8 (index 9)",label,hardware grids,evidence/notebooks/lenet5_kv260_batch_time.ipynb,cell 2 groups 7 and 9,each confidence and all decisions in per_image.csv
+KV260,overlay handling,download per image in archived KV timing driver,workflow or ms,code and recorded setup,evidence/notebooks/lenet5_kv260_batch_time.ipynb,cells 1–2; KV: evidence/timing_driver/smoke_test.py infer,PYNQ-Z2 smoke run precedes and is excluded from batch
+KV260,WNS,1.31,ns,Vivado post-implementation report,evidence/vivado/KV260-implementation.jpg,"Setup, DRC or Post-Implementation",whole design; utilization percentages rounded in image
+KV260,TNS,0,ns,Vivado post-implementation report,evidence/vivado/KV260-implementation.jpg,"Setup, DRC or Post-Implementation",whole design; utilization percentages rounded in image
+KV260,setup failures,0,endpoints,Vivado post-implementation report,evidence/vivado/KV260-implementation.jpg,"Setup, DRC or Post-Implementation",whole design; utilization percentages rounded in image
+KV260,tested setup endpoints,102585,endpoints,Vivado post-implementation report,evidence/vivado/KV260-implementation.jpg,"Setup, DRC or Post-Implementation",whole design; utilization percentages rounded in image
+KV260,LUT,19,%,Vivado post-implementation report,evidence/vivado/KV260-implementation.jpg,"Setup, DRC or Post-Implementation",whole design; utilization percentages rounded in image
+KV260,FF,11,%,Vivado post-implementation report,evidence/vivado/KV260-implementation.jpg,"Setup, DRC or Post-Implementation",whole design; utilization percentages rounded in image
+KV260,BRAM,18,%,Vivado post-implementation report,evidence/vivado/KV260-implementation.jpg,"Setup, DRC or Post-Implementation",whole design; utilization percentages rounded in image
+KV260,DSP,5,%,Vivado post-implementation report,evidence/vivado/KV260-implementation.jpg,"Setup, DRC or Post-Implementation",whole design; utilization percentages rounded in image
+KV260,LUTRAM,5,%,Vivado post-implementation report,evidence/vivado/KV260-implementation.jpg,"Setup, DRC or Post-Implementation",whole design; utilization percentages rounded in image
+KV260,BUFG,1,%,Vivado post-implementation report,evidence/vivado/KV260-implementation.jpg,"Setup, DRC or Post-Implementation",whole design; utilization percentages rounded in image
+KV260,DRC warnings,97,warnings,Vivado post-implementation report,evidence/vivado/KV260-implementation.jpg,"Setup, DRC or Post-Implementation",whole design; utilization percentages rounded in image
+KV260,DRC advisories,17,advisories,Vivado post-implementation report,evidence/vivado/KV260-implementation.jpg,"Setup, DRC or Post-Implementation",whole design; utilization percentages rounded in image
+KV260,total power,2.977,W,Vivado estimated power,evidence/vivado/KV260-power.jpg,implemented netlist power summary,medium confidence; on-chip estimate; category rounding present
+KV260,dynamic power,2.675,W,Vivado estimated power,evidence/vivado/KV260-power.jpg,implemented netlist power summary,medium confidence; on-chip estimate; category rounding present
+KV260,static power,0.302,W,Vivado estimated power,evidence/vivado/KV260-power.jpg,implemented netlist power summary,medium confidence; on-chip estimate; category rounding present
+KV260,clocks power,0.044,W,Vivado estimated power,evidence/vivado/KV260-power.jpg,implemented netlist power summary,medium confidence; on-chip estimate; category rounding present
+KV260,signals power,0.076,W,Vivado estimated power,evidence/vivado/KV260-power.jpg,implemented netlist power summary,medium confidence; on-chip estimate; category rounding present
+KV260,logic power,0.099,W,Vivado estimated power,evidence/vivado/KV260-power.jpg,implemented netlist power summary,medium confidence; on-chip estimate; category rounding present
+KV260,BRAM power,0.016,W,Vivado estimated power,evidence/vivado/KV260-power.jpg,implemented netlist power summary,medium confidence; on-chip estimate; category rounding present
+KV260,DSP power,0.022,W,Vivado estimated power,evidence/vivado/KV260-power.jpg,implemented netlist power summary,medium confidence; on-chip estimate; category rounding present
+KV260,PS power,2.417,W,Vivado estimated power,evidence/vivado/KV260-power.jpg,implemented netlist power summary,medium confidence; on-chip estimate; category rounding present
+KV260,junction temperature,31.9,deg C,Vivado thermal estimate,evidence/vivado/KV260-power.jpg,implemented netlist power summary,modeled thermal conditions
+KV260,thermal margin,53.1,deg C,Vivado thermal estimate,evidence/vivado/KV260-power.jpg,implemented netlist power summary,modeled thermal conditions
+KV260,effective theta JA,2.3,deg C/W,Vivado thermal estimate,evidence/vivado/KV260-power.jpg,implemented netlist power summary,modeled thermal conditions
+PYNQ-Z2,correct labels,41/45,images,recorded physical run,evidence/notebooks/lenet5_pynq_z2_batch.ipynb,cell 2 final stream,"external-image batch, INT8 / float softmax"
+PYNQ-Z2,FPGA/Python PASS,45/45,images,recorded physical run,evidence/notebooks/lenet5_pynq_z2_batch.ipynb,cell 2 final stream,"external-image batch, INT8 / float softmax"
+PYNQ-Z2,runtime errors,0,images,recorded physical run,evidence/notebooks/lenet5_pynq_z2_batch.ipynb,cell 2 final stream,"external-image batch, INT8 / float softmax"
+PYNQ-Z2,accuracy,91.11%,fraction or percent,derived from hardware decisions,evidence/notebooks/lenet5_pynq_z2_batch.ipynb,cell 2 groups 1–9; evidence/per_image.csv,"folder labels, 27 MNIST and 18 typeset, no ground-truth zero"
+PYNQ-Z2,handwritten correctly labeled,25/27,fraction or percent,derived from hardware decisions,evidence/notebooks/lenet5_pynq_z2_batch.ipynb,cell 2 groups 1–9; evidence/per_image.csv,"folder labels, 27 MNIST and 18 typeset, no ground-truth zero"
+PYNQ-Z2,typeset correctly labeled,16/18,fraction or percent,derived from hardware decisions,evidence/notebooks/lenet5_pynq_z2_batch.ipynb,cell 2 groups 1–9; evidence/per_image.csv,"folder labels, 27 MNIST and 18 typeset, no ground-truth zero"
+PYNQ-Z2,workflow sum,6087.626561,ms,derived from saved timestamps,evidence/notebooks/lenet5_pynq_z2_batch.ipynb,"cell 3, 45 rows",sum((ps_stop_ns − ps_start_ns) / 1e6)
+PYNQ-Z2,workflow mean,135.280590,ms/image,"recorded, checked from timestamps",evidence/notebooks/lenet5_pynq_z2_batch.ipynb,cell 3 aggregate and image rows,arithmetic mean
+PYNQ-Z2,workflow equivalent rate,7.3920,images/s,derived,evidence/notebooks/lenet5_pynq_z2_batch.ipynb,cell 3,1000 / mean duration in milliseconds
+PYNQ-Z2,host-observed PL sum,296.411913,ms,derived from saved timestamps,evidence/notebooks/lenet5_pynq_z2_batch.ipynb,"cell 3, 45 rows",sum((pl_stop_ns − pl_start_ns) / 1e6)
+PYNQ-Z2,host-observed PL mean,6.586931,ms/image,"recorded, checked from timestamps",evidence/notebooks/lenet5_pynq_z2_batch.ipynb,cell 3 aggregate and image rows,arithmetic mean
+PYNQ-Z2,host-observed PL equivalent rate,151.8158,images/s,derived,evidence/notebooks/lenet5_pynq_z2_batch.ipynb,cell 3,1000 / mean duration in milliseconds
+PYNQ-Z2,"PL mean, median, range, SD",see timing_statistics.csv,ms,derived from displayed ms,evidence/notebooks/lenet5_pynq_z2_batch.ipynb,"cell 3, all image rows","mean, median, min, max, sample standard deviation of the 45 printed rows"
+PYNQ-Z2,"workflow mean, median, range, SD",see timing_statistics.csv,ms,derived from displayed ms,evidence/notebooks/lenet5_pynq_z2_batch.ipynb,"cell 3, all image rows","mean, median, min, max, sample standard deviation of the 45 printed rows"
+PYNQ-Z2,"PS reference mean, median, range, SD",see timing_statistics.csv,ms,derived from displayed ms,evidence/notebooks/lenet5_pynq_z2_batch.ipynb,"cell 3, all image rows","mean, median, min, max, sample standard deviation of the 45 printed rows"
+PYNQ-Z2,reference mean divided by observed PL mean,2.160,ratio,derived,evidence/notebooks/lenet5_pynq_z2_batch.ipynb,"cell 3, 45 rows","ratio of arithmetic means, not mean of individual ratios"
+PYNQ-Z2,misclassifications,"7→2 (index 26); 9→8 (Arial), 9→4 (Georgia), 9→8 (index 9)",label,hardware grids,evidence/notebooks/lenet5_pynq_z2_batch.ipynb,cell 2 groups 7 and 9,each confidence and all decisions in per_image.csv
+PYNQ-Z2,overlay handling,6087.6 ms once; smoke PASS on mnist_00000.png,workflow or ms,code and recorded setup,evidence/notebooks/lenet5_pynq_z2_batch.ipynb,cells 1–2; KV: evidence/timing_driver/smoke_test.py infer,PYNQ-Z2 smoke run precedes and is excluded from batch
+PYNQ-Z2,WNS,0.121,ns,Vivado post-implementation report,evidence/vivado/PYNQ-Z2-implementation.jpg,"Setup, DRC or Post-Implementation",whole design; utilization percentages rounded in image
+PYNQ-Z2,TNS,0,ns,Vivado post-implementation report,evidence/vivado/PYNQ-Z2-implementation.jpg,"Setup, DRC or Post-Implementation",whole design; utilization percentages rounded in image
+PYNQ-Z2,setup failures,0,endpoints,Vivado post-implementation report,evidence/vivado/PYNQ-Z2-implementation.jpg,"Setup, DRC or Post-Implementation",whole design; utilization percentages rounded in image
+PYNQ-Z2,tested setup endpoints,60329,endpoints,Vivado post-implementation report,evidence/vivado/PYNQ-Z2-implementation.jpg,"Setup, DRC or Post-Implementation",whole design; utilization percentages rounded in image
+PYNQ-Z2,LUT,32,%,Vivado post-implementation report,evidence/vivado/PYNQ-Z2-implementation.jpg,"Setup, DRC or Post-Implementation",whole design; utilization percentages rounded in image
+PYNQ-Z2,FF,21,%,Vivado post-implementation report,evidence/vivado/PYNQ-Z2-implementation.jpg,"Setup, DRC or Post-Implementation",whole design; utilization percentages rounded in image
+PYNQ-Z2,BRAM,26,%,Vivado post-implementation report,evidence/vivado/PYNQ-Z2-implementation.jpg,"Setup, DRC or Post-Implementation",whole design; utilization percentages rounded in image
+PYNQ-Z2,DSP,21,%,Vivado post-implementation report,evidence/vivado/PYNQ-Z2-implementation.jpg,"Setup, DRC or Post-Implementation",whole design; utilization percentages rounded in image
+PYNQ-Z2,LUTRAM,6,%,Vivado post-implementation report,evidence/vivado/PYNQ-Z2-implementation.jpg,"Setup, DRC or Post-Implementation",whole design; utilization percentages rounded in image
+PYNQ-Z2,BUFG,3,%,Vivado post-implementation report,evidence/vivado/PYNQ-Z2-implementation.jpg,"Setup, DRC or Post-Implementation",whole design; utilization percentages rounded in image
+PYNQ-Z2,DRC warnings,60,warnings,Vivado post-implementation report,evidence/vivado/PYNQ-Z2-implementation.jpg,"Setup, DRC or Post-Implementation",whole design; utilization percentages rounded in image
+PYNQ-Z2,DRC advisories,18,advisories,Vivado post-implementation report,evidence/vivado/PYNQ-Z2-implementation.jpg,"Setup, DRC or Post-Implementation",whole design; utilization percentages rounded in image
+PYNQ-Z2,total power,1.682,W,Vivado estimated power,evidence/vivado/PYNQ-Z2-power.jpg,implemented netlist power summary,medium confidence; on-chip estimate; category rounding present
+PYNQ-Z2,dynamic power,1.537,W,Vivado estimated power,evidence/vivado/PYNQ-Z2-power.jpg,implemented netlist power summary,medium confidence; on-chip estimate; category rounding present
+PYNQ-Z2,static power,0.145,W,Vivado estimated power,evidence/vivado/PYNQ-Z2-power.jpg,implemented netlist power summary,medium confidence; on-chip estimate; category rounding present
+PYNQ-Z2,clocks power,0.059,W,Vivado estimated power,evidence/vivado/PYNQ-Z2-power.jpg,implemented netlist power summary,medium confidence; on-chip estimate; category rounding present
+PYNQ-Z2,signals power,0.080,W,Vivado estimated power,evidence/vivado/PYNQ-Z2-power.jpg,implemented netlist power summary,medium confidence; on-chip estimate; category rounding present
+PYNQ-Z2,logic power,0.062,W,Vivado estimated power,evidence/vivado/PYNQ-Z2-power.jpg,implemented netlist power summary,medium confidence; on-chip estimate; category rounding present
+PYNQ-Z2,BRAM power,0.039,W,Vivado estimated power,evidence/vivado/PYNQ-Z2-power.jpg,implemented netlist power summary,medium confidence; on-chip estimate; category rounding present
+PYNQ-Z2,DSP power,0.041,W,Vivado estimated power,evidence/vivado/PYNQ-Z2-power.jpg,implemented netlist power summary,medium confidence; on-chip estimate; category rounding present
+PYNQ-Z2,PS power,1.256,W,Vivado estimated power,evidence/vivado/PYNQ-Z2-power.jpg,implemented netlist power summary,medium confidence; on-chip estimate; category rounding present
+PYNQ-Z2,junction temperature,44.4,deg C,Vivado thermal estimate,evidence/vivado/PYNQ-Z2-power.jpg,implemented netlist power summary,modeled thermal conditions
+PYNQ-Z2,thermal margin,40.6,deg C,Vivado thermal estimate,evidence/vivado/PYNQ-Z2-power.jpg,implemented netlist power summary,modeled thermal conditions
+PYNQ-Z2,effective theta JA,11.5,deg C/W,Vivado thermal estimate,evidence/vivado/PYNQ-Z2-power.jpg,implemented netlist power summary,modeled thermal conditions
+PYNQ-Z2 INT8,LUT,16927 / 53200 (31.82%),sites,routed utilization,evidence/records/pynq_int8_utilization.rpt,"Slice Logic, Memory or DSP",whole integrated design
+PYNQ-Z2 INT8,FF,22562 / 106400 (21.20%),sites,routed utilization,evidence/records/pynq_int8_utilization.rpt,"Slice Logic, Memory or DSP",whole integrated design
+PYNQ-Z2 INT8,BRAM tile,36 / 140 (25.71%),sites,routed utilization,evidence/records/pynq_int8_utilization.rpt,"Slice Logic, Memory or DSP",whole integrated design
+PYNQ-Z2 INT8,DSP,46 / 220 (20.91%),sites,routed utilization,evidence/records/pynq_int8_utilization.rpt,"Slice Logic, Memory or DSP",whole integrated design
+PYNQ-Z2 INT8,"clock, setup, hold",100 MHz; +0.121 ns; +0.015 ns,mixed,routed static timing,evidence/records/pynq_int8_timing_summary.rpt,Design Timing Summary and Clock Summary,10 ns constraint; no runtime clock readback
+PYNQ-Z2 float32,LUT,29420 / 53200 (55.30%),sites,routed utilization,evidence/records/pynq_float32_utilization.rpt,"Slice Logic, Memory or DSP",whole integrated design
+PYNQ-Z2 float32,FF,41107 / 106400 (38.63%),sites,routed utilization,evidence/records/pynq_float32_utilization.rpt,"Slice Logic, Memory or DSP",whole integrated design
+PYNQ-Z2 float32,BRAM tile,119.5 / 140 (85.36%),sites,routed utilization,evidence/records/pynq_float32_utilization.rpt,"Slice Logic, Memory or DSP",whole integrated design
+PYNQ-Z2 float32,DSP,24 / 220 (10.91%),sites,routed utilization,evidence/records/pynq_float32_utilization.rpt,"Slice Logic, Memory or DSP",whole integrated design
+PYNQ-Z2 float32,"clock, setup, hold",100 MHz; +0.033 ns; +0.020 ns,mixed,routed static timing,evidence/records/pynq_float32_timing_summary.rpt,Design Timing Summary and Clock Summary,10 ns constraint; no runtime clock readback
+PYNQ-Z2,"LUT change, float32 to INT8",−42.5,%,derived,"evidence/records/pynq_{float32,int8}_utilization.rpt",corresponding Used rows,100 × (INT8 − float32) / float32
+PYNQ-Z2,"FF change, float32 to INT8",−45.1,%,derived,"evidence/records/pynq_{float32,int8}_utilization.rpt",corresponding Used rows,100 × (INT8 − float32) / float32
+PYNQ-Z2,"BRAM change, float32 to INT8",−69.9,%,derived,"evidence/records/pynq_{float32,int8}_utilization.rpt",corresponding Used rows,100 × (INT8 − float32) / float32
+PYNQ-Z2,"DSP change, float32 to INT8",+91.7,%,derived,"evidence/records/pynq_{float32,int8}_utilization.rpt",corresponding Used rows,100 × (INT8 − float32) / float32
+Zynq-7020 HLS comparison,latency cycles (float32; INT8),496750; 344432,cycles,HLS estimate,Results/hls_results.md,"combined INT8 top, C-synthesis comparison",earlier float top and PYNQ-target INT8 IP; excludes complete PS–PL implementation
+Zynq-7020 HLS comparison,estimated Fmax (float32; INT8),103.49; 136.99,MHz,HLS estimate,Results/hls_results.md,"combined INT8 top, C-synthesis comparison",earlier float top and PYNQ-target INT8 IP; excludes complete PS–PL implementation
+Zynq-7020 HLS comparison,DSP estimates,24; 44,DSP,HLS estimate,Results/hls_results.md,"combined INT8 top, C-synthesis comparison",earlier float top and PYNQ-target INT8 IP; excludes complete PS–PL implementation
+Zynq-7020 HLS comparison,LUT estimates,37974; 39289,LUT,HLS estimate,Results/hls_results.md,"combined INT8 top, C-synthesis comparison",earlier float top and PYNQ-target INT8 IP; excludes complete PS–PL implementation
+Zynq-7020 HLS comparison,FF estimates,39688; 21531,FF,HLS estimate,Results/hls_results.md,"combined INT8 top, C-synthesis comparison",earlier float top and PYNQ-target INT8 IP; excludes complete PS–PL implementation
+Zynq-7020 HLS comparison,BRAM_18K estimates,232; 65,18-Kb units,HLS estimate,Results/hls_results.md,"combined INT8 top, C-synthesis comparison",earlier float top and PYNQ-target INT8 IP; excludes complete PS–PL implementation
+Software model of HLS,stage mismatches; final worst error,0/4704; 0/1176; 0/1600; 0/400; 0/120; 0/84; 1.19209e−7,elements; absolute probability,C simulation,Results/hls_results.md,combined top C-simulation,one MNIST seven
+Software,held-out calibrated INT8,9844/10000 (98.44%),images,reported CPU test,deployment/pynq/README.md,Run an image with calibrated INT8 parameters,"grayscale MNIST test, first two rows cleared"
+Software,"500-image ReLU simulation: float32, fixed16, INT8, INT4","98.0, 97.2, 98.2, 98.0",%,quantization simulation,Results/quantization_comparison_relu.csv; src/quantized_inference_relu.py,accuracy column; N_IMAGES=500,different image selection and quantization procedure from board
+Network,"parameters, MACs",61706; 416520,parameters; MAC/image,derived,src/lenet5_relu.py; hls/lenet5_top_int8/src/lenet5_top_int8.h,tensor shapes; manuscript Table I,sum(weights+biases); Cin×K²×Cout×Hout×Wout or Nin×Nout
+Network,INT8 / float32 parameter payload,62414; 246824,bytes,derived,evidence/timing_driver/lenet5_int8_calibrated.npz; src/lenet5_relu.py,weights and biases only,61470 + 4×236 and 4×61706
+Network,"hidden Q31 (M,S) pairs","C1 (1512493926,40); C3 (1136672772,39); C5 (1529055952,40); F6 (1238276610,38)",integer,archive contents,evidence/timing_driver/lenet5_int8_calibrated.npz,"*_requant_mult, *_requant_shift","common archived bundle, training-calibrated"
+Network,output input scale; weight scale,0.1029142216; 0.0036504450,real/unit,archive contents,evidence/timing_driver/lenet5_int8_calibrated.npz,"output_x_scale, output_w_scale",floating-point rescaling before softmax

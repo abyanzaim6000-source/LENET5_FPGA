@@ -1,0 +1,11 @@
+Manuscript check, 2 December 2026
+IEEEtran conference class v1.8b, IEEEtran.bst v1.14. TeX Live 2026, pdfLaTeX/BibTeX.
+7 US-letter pages. Final pass resolves citations and references. No overfull boxes.
+26 unique bibliography items: 24 research works and 2 manufacturer publications.
+Manuscript and evidence atlas pages visually reviewed. Original overlap of group titles and central prediction annotations is preserved in notebook images.
+Two board-specific notebooks, 4 cells each. Nine original image payloads per notebook and 45 observations per platform.
+Three timing categories, 180 timestamp differences checked against the printed millisecond durations.
+41/45 true labels and 45/45 recorded agreement passes per board. Four matching label errors.
+Seven original Vivado JPEGs hashed and indexed. No estimates from rounded KV260 usage were substituted for exact counts.
+All four waveform/timing/power evidence classes are identified: on-board host observations, software, HLS simulation/estimation, and routed implementation analysis. No rail-power readings or internal PL cycle traces were available.
+Author names and order were taken from the project report title page. The submitted-version byline, acknowledgment and disclosure require author approval.
