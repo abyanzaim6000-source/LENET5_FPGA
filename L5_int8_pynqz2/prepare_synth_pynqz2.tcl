@@ -10,6 +10,9 @@
 # the whole process (fresh Tcl interpreter budget each time) until it
 # exits 0.
 
+if {[info exists ::env(LENET5_BOARD_REPO)]} {
+    set_param board.repoPaths [list [file normalize $::env(LENET5_BOARD_REPO)]]
+}
 open_project L5_int8_pynqz2.xpr
 
 set result "UNKNOWN"
@@ -25,6 +28,9 @@ if {[catch {
     set bd_dir [file dirname $bd_file]
     puts "Using block design: $bd_file"
 
+    if {[info exists ::env(LENET5_GLOBAL_SYNTHESIS)] && $::env(LENET5_GLOBAL_SYNTHESIS) eq "1"} {
+        set_property SYNTH_CHECKPOINT_MODE None [get_files $bd_file]
+    }
     open_bd_design $bd_file
 
     make_wrapper -files [get_files $bd_file] -top -force

@@ -285,7 +285,44 @@ int main() {
                      c5_weights, c5_bias, C5_REQUANT_MULT, C5_REQUANT_SHIFT,
                      f6_weights, f6_bias, F6_REQUANT_MULT, F6_REQUANT_SHIFT,
                      output_weights, output_bias, OUTPUT_X_SCALE, OUTPUT_W_SCALE,
-                     result);
+                     result
+#ifdef LENET5_RESIDENT_WEIGHTS
+                     , false
+#endif
+                     );
+#ifdef LENET5_RESIDENT_WEIGHTS
+    float cached_result[10];
+    // Zeroing the DDR-side output parameters would yield uniform scores on a reload.
+    for (int j = 0; j < 10; ++j) {
+        output_bias[j] = 0;
+        for (int i = 0; i < 84; ++i) output_weights[i][j] = 0;
+    }
+    lenet5_top_int8(image, c1_weights, c1_bias, C1_REQUANT_MULT, C1_REQUANT_SHIFT,
+                   c3_weights, c3_bias, C3_REQUANT_MULT, C3_REQUANT_SHIFT,
+                   c5_weights, c5_bias, C5_REQUANT_MULT, C5_REQUANT_SHIFT,
+                   f6_weights, f6_bias, F6_REQUANT_MULT, F6_REQUANT_SHIFT,
+                   output_weights, output_bias, OUTPUT_X_SCALE, OUTPUT_W_SCALE,
+                   cached_result, true);
+    for (int j = 0; j < 10; ++j) {
+        if (cached_result[j] != result[j]) {
+            std::cerr << "TEST FAILED: cached invocation changed output " << j << std::endl;
+            return 1;
+        }
+    }
+    lenet5_top_int8(image, c1_weights, c1_bias, C1_REQUANT_MULT, C1_REQUANT_SHIFT,
+                   c3_weights, c3_bias, C3_REQUANT_MULT, C3_REQUANT_SHIFT,
+                   c5_weights, c5_bias, C5_REQUANT_MULT, C5_REQUANT_SHIFT,
+                   f6_weights, f6_bias, F6_REQUANT_MULT, F6_REQUANT_SHIFT,
+                   output_weights, output_bias, OUTPUT_X_SCALE, OUTPUT_W_SCALE,
+                   cached_result, false);
+    for (int j = 0; j < 10; ++j) {
+        if (std::fabs(cached_result[j] - 0.1f) >= 1e-5f) {
+            std::cerr << "TEST FAILED: explicit reload did not replace cached weights" << std::endl;
+            return 1;
+        }
+    }
+    std::cout << "Resident weights reuse and explicit reload passed." << std::endl;
+#endif
     dump_float_layer(DUMP_OUTPUT, "Output", "10", &result[0], 10);
 
     std::cout << "HLS result:      ";

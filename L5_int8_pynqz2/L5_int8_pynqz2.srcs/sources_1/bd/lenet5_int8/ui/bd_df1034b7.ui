@@ -1,0 +1,36 @@
+{
+   "ActiveEmotionalView":"Default View",
+   "Default View_ScaleFactor":"0.471144",
+   "Default View_TopLeft":"0,-40",
+   "ExpandedHierarchyInLayout":"",
+   "guistr":"# # String gsaved with Nlview 7.0r6  2020-01-29 bk=1.5227 VDI=41 GEI=36 GUI=JA:10.0 non-TLS
+#  -string -flagsOSRD
+preplace port DDR -pg 1 -lvl 6 -x 1800 -y 260 -defaultsOSRD
+preplace port FIXED_IO -pg 1 -lvl 6 -x 1800 -y 290 -defaultsOSRD
+preplace inst ps7_0_axi_periph -pg 1 -lvl 2 -x 520 -y 360 -defaultsOSRD
+preplace inst axi_mem_intercon -pg 1 -lvl 4 -x 1210 -y 310 -defaultsOSRD
+preplace inst lenet5_top_int8_0 -pg 1 -lvl 3 -x 860 -y 120 -defaultsOSRD
+preplace inst processing_system7_0 -pg 1 -lvl 5 -x 1560 -y 320 -defaultsOSRD
+preplace inst rst_mem_intercon -pg 1 -lvl 3 -x 860 -y 520 -defaultsOSRD
+preplace inst rst_ps7_0_100M -pg 1 -lvl 1 -x 190 -y 420 -defaultsOSRD
+preplace netloc processing_system7_0_FCLK_CLK0 1 0 6 20 320 360 480 680 260 1060 610 1350 430 1780
+preplace netloc processing_system7_0_FCLK_RESET0_N 1 0 6 20 520 NJ 520 670 620 NJ 620 NJ 620 1770
+preplace netloc rst_mem_intercon_peripheral_aresetn 1 3 1 1070 230n
+preplace netloc rst_ps7_0_100M_peripheral_aresetn 1 1 2 370 140 N
+preplace netloc axi_mem_intercon_M00_AXI 1 4 1 N 310
+preplace netloc lenet5_top_int8_0_m_axi_gmem_c1 1 3 1 N 70
+preplace netloc lenet5_top_int8_0_m_axi_gmem_c3 1 3 1 N 90
+preplace netloc lenet5_top_int8_0_m_axi_gmem_c5 1 3 1 N 110
+preplace netloc lenet5_top_int8_0_m_axi_gmem_f6 1 3 1 N 130
+preplace netloc lenet5_top_int8_0_m_axi_gmem_img 1 3 1 1070 50n
+preplace netloc lenet5_top_int8_0_m_axi_gmem_out 1 3 1 1060 150n
+preplace netloc lenet5_top_int8_0_m_axi_gmem_res 1 3 1 1040 170n
+preplace netloc processing_system7_0_DDR 1 5 1 1780J 260n
+preplace netloc processing_system7_0_FIXED_IO 1 5 1 NJ 290
+preplace netloc processing_system7_0_M_AXI_GP0 1 1 5 380 240 670J 250 1050J 10 NJ 10 1770
+preplace netloc ps7_0_axi_periph_M00_AXI 1 2 1 660 100n
+levelinfo -pg 1 0 190 520 860 1210 1560 1800
+pagesize -pg 1 -db -bbox -sgen 0 -10 1910 630
+"
+}
+

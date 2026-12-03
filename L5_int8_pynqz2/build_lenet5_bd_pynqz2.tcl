@@ -23,25 +23,23 @@
 # Run via `vivado -mode batch -source build_lenet5_bd_pynqz2.tcl` from
 # this directory.
 
-set bd_dir "C:/Users/DELL/LENET5_FPGA/L5_int8_pynqz2/L5_int8_pynqz2.srcs/sources_1/bd/lenet5_int8"
-if {[file exists $bd_dir]} {
-    puts "Deleting pre-existing $bd_dir to rebuild lenet5_int8 cleanly"
-    file delete -force $bd_dir
+if {[info exists ::env(LENET5_BOARD_REPO)]} {
+    set_param board.repoPaths [list [file normalize $::env(LENET5_BOARD_REPO)]]
 }
-
 open_project L5_int8_pynqz2.xpr
-
-foreach f [get_files -quiet -filter {NAME =~ "*lenet5_int8.bd"}] {
-    puts "Removing stale project source reference: $f"
-    catch {remove_files -quiet $f}
-}
 
 set result "UNKNOWN"
 set errmsg ""
 
 if {[catch {
 
-    set ip_repo "C:/Users/DELL/LENET5_FPGA/hls/lenet5_top_int8/lenet5_top_int8_proj/solution1/impl/ip"
+    if {[llength [get_files -quiet -filter {NAME =~ "*lenet5_int8.bd"}]] != 0} {
+        error "The block design already exists. Use a fresh project for regeneration."
+    }
+    set ip_repo [file normalize "../hls/lenet5_top_int8/lenet5_top_int8_proj/solution1/impl/ip"]
+    if {![file isfile [file join $ip_repo component.xml]]} {
+        error "Build and export the INT8 HLS IP before creating the block design: $ip_repo"
+    }
     set existing_repos [get_property ip_repo_paths [current_project]]
     if {[lsearch -exact $existing_repos $ip_repo] < 0} {
         lappend existing_repos $ip_repo
@@ -68,7 +66,9 @@ if {[catch {
     # Board preset configures DDR/clocks/FIXED_IO but not the HP ports --
     # enable S_AXI_HP0 explicitly same as the float32 build script, so the
     # axi4 automation below has an actual slave interface to target.
-    set_property -dict [list CONFIG.PCW_USE_S_AXI_HP0 {1}] [get_bd_cells processing_system7_0]
+    set_property -dict [list CONFIG.PCW_USE_S_AXI_HP0 {1} \
+        CONFIG.PCW_M_AXI_GP0_FREQMHZ {100} CONFIG.PCW_S_AXI_HP0_FREQMHZ {100}] \
+        [get_bd_cells processing_system7_0]
 
     # ---- lenet5_top_int8 HLS IP ----
     create_bd_cell -type ip -vlnv $lenet5_vlnv lenet5_top_int8_0

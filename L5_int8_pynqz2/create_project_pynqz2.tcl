@@ -21,7 +21,7 @@
 #   vivado -mode batch -source create_project_pynqz2.tcl -nolog -nojournal
 
 set proj_name "L5_int8_pynqz2"
-set proj_dir  "C:/Users/DELL/LENET5_FPGA/L5_int8_pynqz2"
+set proj_dir [file normalize [pwd]]
 set board_vlnv "tul.com.tw:pynq-z2:part0:1.0"
 set part_name  "xc7z020clg400-1"
 
@@ -30,12 +30,18 @@ set errmsg ""
 
 if {[catch {
 
+    if {[file exists [file join $proj_dir "${proj_name}.xpr"]]} {
+        error "Project already exists. Run this script from a new build directory."
+    }
+    if {[info exists ::env(LENET5_BOARD_REPO)]} {
+        set_param board.repoPaths [list [file normalize $::env(LENET5_BOARD_REPO)]]
+    }
     set available [get_board_parts -quiet -filter "NAME == $board_vlnv"]
     if {[llength $available] == 0} {
         error "Board part $board_vlnv not found -- install the PYNQ-Z2 board_files first"
     }
 
-    create_project $proj_name $proj_dir -part $part_name -force
+    create_project $proj_name $proj_dir -part $part_name
     set_property board_part $board_vlnv [current_project]
 
     puts "Project part: [get_property PART [current_project]]"

@@ -1,0 +1,9 @@
+{
+  "stage": "archived Vivado implementation",
+  "source_project": "project_1",
+  "part": "xc7z020clg400-1",
+  "vivado": "2022.2",
+  "bitstream_sha256": "da4c2639b21d26aa96039b16a9be7adece60257c77422cfbb555e84f62879797",
+  "handoff_sha256": "daae9a0f2b5f8215090e1824db770b28771bb884ac4f9a78b2efa7ccc85bfca7",
+  "board_verified": false
+}

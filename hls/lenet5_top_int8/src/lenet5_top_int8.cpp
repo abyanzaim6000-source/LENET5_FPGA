@@ -100,6 +100,9 @@ void lenet5_top_int8(
     float      output_x_scale,
     float      output_w_scale,
     float      result[10]
+#ifdef LENET5_RESIDENT_WEIGHTS
+    , bool reuse_weights
+#endif
 ) {
     #pragma HLS INTERFACE m_axi port=image           offset=slave bundle=gmem_img
     #pragma HLS INTERFACE m_axi port=c1_weights      offset=slave bundle=gmem_c1
@@ -135,6 +138,11 @@ void lenet5_top_int8(
     #pragma HLS INTERFACE s_axilite port=output_x_scale   bundle=control
     #pragma HLS INTERFACE s_axilite port=output_w_scale   bundle=control
     #pragma HLS INTERFACE s_axilite port=result           bundle=control
+#ifdef LENET5_RESIDENT_WEIGHTS
+    #pragma HLS INTERFACE s_axilite port=reuse_weights    bundle=control
+    static bool weights_ready = false;
+    #pragma HLS RESET variable=weights_ready
+#endif
     #pragma HLS INTERFACE s_axilite port=return           bundle=control
 
     // ---- Local on-chip copies of every AXI argument. THESE (never the
@@ -160,6 +168,9 @@ void lenet5_top_int8(
         for (int c = 0; c < 28; c++)
             local_image[r][c][0] = image[r][c][0];
 
+#ifdef LENET5_RESIDENT_WEIGHTS
+    if (!reuse_weights || !weights_ready) {
+#endif
     copy_c1_weights:
     for (int kr = 0; kr < 5; kr++)
         for (int kc = 0; kc < 5; kc++)
@@ -203,6 +214,10 @@ void lenet5_top_int8(
     copy_output_bias:
     for (int j = 0; j < 10; j++)
         local_output_bias[j] = output_bias[j];
+#ifdef LENET5_RESIDENT_WEIGHTS
+        weights_ready = true;
+    }
+#endif
 
     // ---- Purely internal inter-layer buffers. Never AXI arguments, so
     // free to partition if a future stage needs it -- none currently do,

@@ -50,6 +50,9 @@ void lenet5_top_int8(
     float      output_x_scale,
     float      output_w_scale,
     float      result[10]
+#ifdef LENET5_RESIDENT_WEIGHTS
+    , bool reuse_weights
+#endif
 );
 
 #endif

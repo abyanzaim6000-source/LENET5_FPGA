@@ -1,0 +1,199 @@
+﻿{
+    "variant":  "resident",
+    "vivado":  "C:\\Xilinx\\Vivado\\2022.2\\bin\\vivado.bat",
+    "hls":  "C:\\Xilinx\\Vitis_HLS\\2022.2\\bin\\vitis_hls.bat",
+    "files":  [
+                  {
+                      "path":  "hls/conv_c1/src/conv_c1.cpp",
+                      "sha256":  "FF553C2F90107180D8550EC9B314D52DA4AFD7F071F6DD0C83B10252244C43C7"
+                  },
+                  {
+                      "path":  "hls/conv_c1/src/conv_c1.h",
+                      "sha256":  "E3BCC6BCBB9471BF45C493D5EC2C5E635FA4163C0C3B410E4F85983162FB0360"
+                  },
+                  {
+                      "path":  "hls/conv_c1/src/conv_c1_int8.cpp",
+                      "sha256":  "147753745654026DD3849111921FDE863E9DA2229339BCD6B569F949AC1E3F7A"
+                  },
+                  {
+                      "path":  "hls/conv_c1/src/conv_c1_int8.h",
+                      "sha256":  "6D69E7D6CF92DD0281768C957CD5815D8C7DC2EA130919C3D07F633739762017"
+                  },
+                  {
+                      "path":  "hls/conv_c1/src/conv_c1_int8_fixedpoint.cpp",
+                      "sha256":  "36A3BDE7804B956DEBB9498DFF888E70C8539F6C20C803580D2E307D77D6F389"
+                  },
+                  {
+                      "path":  "hls/conv_c1/src/conv_c1_int8_fixedpoint.h",
+                      "sha256":  "E88892E06DF319B83D3205495DB289350D24F9A234978DB698A00CDED33244B9"
+                  },
+                  {
+                      "path":  "hls/conv_c1/src/conv_c1_linebuf.cpp",
+                      "sha256":  "51AB9E26AA825F72FDF62290AFB47E56EEA0E61594548F6446829E81629BA86F"
+                  },
+                  {
+                      "path":  "hls/conv_c1/src/conv_c1_systolic.cpp",
+                      "sha256":  "AA6FF0EEA93D5D2D14463425960B7E3BD949107EC14110E91D1C520F0FF74ACB"
+                  },
+                  {
+                      "path":  "hls/conv_c3/src/conv_c3.cpp",
+                      "sha256":  "1B13350FA6938A4A34A4B9529F87BB084E2DB6E0B174233678E9D5D8F08A594F"
+                  },
+                  {
+                      "path":  "hls/conv_c3/src/conv_c3.h",
+                      "sha256":  "77779DE0C35DAE0931C9377C8688275BCC8ECAEDDF5946F43C49CBF64859E468"
+                  },
+                  {
+                      "path":  "hls/conv_c3/src/conv_c3_int8_fixedpoint.cpp",
+                      "sha256":  "B3630BA0D4B8BE5B01405F991F1C2F60C440E0B2252B6542A0D4542498B7D43F"
+                  },
+                  {
+                      "path":  "hls/conv_c3/src/conv_c3_int8_fixedpoint.h",
+                      "sha256":  "CE036C94FC771339E359F4F842744A3991FB10FBE61E1F42680C1427EA2DE1A7"
+                  },
+                  {
+                      "path":  "hls/conv_c3/src/conv_c3_partialsum.cpp",
+                      "sha256":  "A2557E6A8C649B1868555088172A23EC5DF150338E66EEE0E1D2A1D4FDC4E561"
+                  },
+                  {
+                      "path":  "hls/conv_c3/src/conv_c3_partialsum_lut.cpp",
+                      "sha256":  "69FB67D233C139921C3DB36971BFF8D4D6C7D075D793A19CC79A10A304A0EDEF"
+                  },
+                  {
+                      "path":  "hls/conv_c3/src/conv_c3_partialsum_roundrobin.cpp",
+                      "sha256":  "A5175DBFC6644D83872E75A1E17413C7DF407811FC9BB745F043772351E9020F"
+                  },
+                  {
+                      "path":  "hls/dense_c5/src/dense_c5.cpp",
+                      "sha256":  "50A44FF7C90766F4ECA2869B5FC86188CC9B08E5A88C040F34F021FE004549C8"
+                  },
+                  {
+                      "path":  "hls/dense_c5/src/dense_c5.h",
+                      "sha256":  "626AF794D5A0437A6CBCC9529B074EE43BAB5468786559FA5764D3CB70A2B3D7"
+                  },
+                  {
+                      "path":  "hls/dense_c5/src/dense_c5_int8_fixedpoint.cpp",
+                      "sha256":  "033615DC1E1A16EBAAB4DE4BA540FAA32EC3FC12805A9A1DD11453D3ADF7A272"
+                  },
+                  {
+                      "path":  "hls/dense_c5/src/dense_c5_int8_fixedpoint.h",
+                      "sha256":  "7C927CDBA32EC335F907671ADAB7D6424375FFD7A6DFB0D5142B0AAD38FBF2C0"
+                  },
+                  {
+                      "path":  "hls/dense_c5/src/dense_c5_partialsum.cpp",
+                      "sha256":  "61CF26E5F6CC889B7CD6855CB358515A1B7BC0A2DC12F5918EFA69580C6A98DE"
+                  },
+                  {
+                      "path":  "hls/dense_f6/src/dense_f6.cpp",
+                      "sha256":  "B064DA83A7228BDF89CE403E95190DDDC18CDF9BECB9A3AD93CAC40ADF8954FF"
+                  },
+                  {
+                      "path":  "hls/dense_f6/src/dense_f6.h",
+                      "sha256":  "54BF6A4EF7AE41E78FD4E3672F7C83921A6EA6FA715690D22FA6C96B29CC6D16"
+                  },
+                  {
+                      "path":  "hls/dense_f6/src/dense_f6_int8_fixedpoint.cpp",
+                      "sha256":  "FF7664DD01E9254DFD78997B2C7DE69F419C273124839B115D346DAB4035B927"
+                  },
+                  {
+                      "path":  "hls/dense_f6/src/dense_f6_int8_fixedpoint.h",
+                      "sha256":  "E59BF094A126FD651520BFF8C174AE3E22378438965729DDC56DB862E3344078"
+                  },
+                  {
+                      "path":  "hls/dense_output/src/dense_output.cpp",
+                      "sha256":  "D1F8A242F78CCD5F1CB4602976C9C2FA2CAC8E3088F20CD6F21CF59B552F0ED8"
+                  },
+                  {
+                      "path":  "hls/dense_output/src/dense_output.h",
+                      "sha256":  "617814CDA36FF5EF32001939E4AE32B287A4B6EF507D67A34B8C3F55BD5BC823"
+                  },
+                  {
+                      "path":  "hls/dense_output/src/dense_output_int8.cpp",
+                      "sha256":  "6C6542AB5EE21E204E7FE6E77B0AA34F39A82777376F41912F4D1E22221BA0AA"
+                  },
+                  {
+                      "path":  "hls/dense_output/src/dense_output_int8.h",
+                      "sha256":  "F621AFC0D825C575563191AE30A60649C99CB807899ED9BE1C9631E373C5471A"
+                  },
+                  {
+                      "path":  "hls/dense_output/src/dense_output_int8_fixedpoint.cpp",
+                      "sha256":  "76084438DAF2BF7C21E8E617EE7ED6DF33974361604E4684CD406263B64ABB65"
+                  },
+                  {
+                      "path":  "hls/dense_output/src/dense_output_int8_fixedpoint.h",
+                      "sha256":  "A0E66349132EB413F1614FA18DB8E4EA315EF63180DF862208DCC54345A4F7EB"
+                  },
+                  {
+                      "path":  "hls/lenet5_top_int8/src/lenet5_top_int8.cpp",
+                      "sha256":  "C3AF3ED1C54EAE78E989706FE9547DE79A0E00BFED38FBDC26CF15E47D9DEE5D"
+                  },
+                  {
+                      "path":  "hls/lenet5_top_int8/src/lenet5_top_int8.h",
+                      "sha256":  "FF7B7C700EC67038A5710B63346B56B440FC8B1A491176EA883FB61470C0BDEE"
+                  },
+                  {
+                      "path":  "hls/pool/src/pool_s2.cpp",
+                      "sha256":  "2CB013048A218244523C6E1F805F2E50CF21A6BF609439AC8EE4671E9752C2B0"
+                  },
+                  {
+                      "path":  "hls/pool/src/pool_s2.h",
+                      "sha256":  "5D40C36392F900ED10EBD96939D6AE59B947EC71E6A05C6B9AAF41FE8B8FE4ED"
+                  },
+                  {
+                      "path":  "hls/pool/src/pool_s2_int8.cpp",
+                      "sha256":  "4F1AEB1FDFAE57171CBB5B91DAF7575FDEF65FF4656F5370DD850DDBBB87D971"
+                  },
+                  {
+                      "path":  "hls/pool/src/pool_s2_int8.h",
+                      "sha256":  "6F6218B1952E42AB1B02006A39B3EF4AD21CD155830B3C2D3B6FF513FDB709A8"
+                  },
+                  {
+                      "path":  "hls/pool_s4/src/pool_s4.cpp",
+                      "sha256":  "AC05829F38CAD953C745CAA089E47471E5B64362571E1A9BEEEA868EBD2CE140"
+                  },
+                  {
+                      "path":  "hls/pool_s4/src/pool_s4.h",
+                      "sha256":  "7C82BCDBB13980925687FCDC9A391A0688876A92D359F2BBB2474313E7BCDC3B"
+                  },
+                  {
+                      "path":  "hls/pool_s4/src/pool_s4_int8.cpp",
+                      "sha256":  "5B8C3261C30EDDD128F399FC119DE858154547C447153D59055339AC6C54714E"
+                  },
+                  {
+                      "path":  "hls/pool_s4/src/pool_s4_int8.h",
+                      "sha256":  "1AFA529EA0888574C3BF2B8AFFF3F9B286D4B6C7B0D30FA7C0D37551E7B622A5"
+                  },
+                  {
+                      "path":  "hls/lenet5_top_int8/export_ip.tcl",
+                      "sha256":  "29C58AA5F13A7387AB2FA332A56A732ABF99C0B1285A889A01C34B13981BF112"
+                  },
+                  {
+                      "path":  "hls/lenet5_top_int8/run_hls_int8_pynqz2.tcl",
+                      "sha256":  "E31119D0A9F2B3CD686B05AFFCB95FBDCBBB5D45D0B6B056E719011819C323A0"
+                  },
+                  {
+                      "path":  "hls/lenet5_top_int8/tb/lenet5_top_int8_tb.cpp",
+                      "sha256":  "D11A6B2F4232146906F254129AF857225FF8874C1F28FE96F8E2A9AE25202B13"
+                  },
+                  {
+                      "path":  "hls/lenet5_top_int8/tb/lenet5_top_int8_test_data.h",
+                      "sha256":  "E26AA494386AF1F046F7FC66DF05408EB27CCEA8771A7FD677B163B8E7F04F52"
+                  },
+                  {
+                      "path":  "L5_int8_pynqz2/build_bitstream_pynqz2.tcl",
+                      "sha256":  "29D8E56D5A3CBAE0621540AF4B05E5D247FF990203416640DD1FC4A6700E8FD8"
+                  },
+                  {
+                      "path":  "L5_int8_pynqz2/build_lenet5_bd_pynqz2.tcl",
+                      "sha256":  "3C1AE4C4328A7853AF582D766789D627C16D5A0DBC2CFD64AFA862A5DD554764"
+                  },
+                  {
+                      "path":  "L5_int8_pynqz2/create_project_pynqz2.tcl",
+                      "sha256":  "02E82FE37ED8D6C0A0D022C0D0EA6D7D4FC49ED2A372B13BCE8334E2100B2499"
+                  },
+                  {
+                      "path":  "L5_int8_pynqz2/prepare_synth_pynqz2.tcl",
+                      "sha256":  "872EEB5642D25CFD5EEB43C011AF3D2F7C2667948F1D7385425E6571DB8AA17D"
+                  }
+              ]
+}

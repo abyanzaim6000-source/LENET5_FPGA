@@ -1,0 +1,11 @@
+{
+  "evaluation_bundle_sha256": "ea32836492247b8d91a4cde943e79ce2059fac2511e84d131786abb0331f392a",
+  "fixture_max_absolute_error": 7.040889782317095e-8,
+  "total": 10000,
+  "int8_correct": 9844,
+  "float_correct": 9847,
+  "difference_percentage_points": -0.03,
+  "disagreements": 8,
+  "passes_accuracy_floor": true,
+  "evidence": "host fixed-point simulation"
+}

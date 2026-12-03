@@ -7,6 +7,9 @@
 # Run via `vivado -mode batch -source build_bitstream_pynqz2.tcl` from
 # this directory.
 
+if {[info exists ::env(LENET5_BOARD_REPO)]} {
+    set_param board.repoPaths [list [file normalize $::env(LENET5_BOARD_REPO)]]
+}
 open_project L5_int8_pynqz2.xpr
 
 set result "UNKNOWN"
@@ -54,6 +57,8 @@ if {[catch {
     report_timing_summary -file "reports/timing_summary.rpt"
     report_utilization -file "reports/utilization.rpt"
     report_drc -file "reports/drc.rpt"
+    # With no activity file this is a vectorless design estimate.
+    report_power -file "reports/power_estimate.rpt"
 
     set wns [get_property STATS.WNS [get_runs impl_1]]
     set whs [get_property STATS.WHS [get_runs impl_1]]
